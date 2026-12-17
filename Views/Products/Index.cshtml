@@ -1,0 +1,45 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Parts catalog";
+}
+<section class="page-heading">
+    <div><span class="eyebrow">SPAREX CATALOG</span><h1>Find your part</h1><p class="muted">Search by product or compatible car model.</p></div>
+    @if (User.IsInRole("Admin")) { <a asp-action="Create" class="btn btn-accent">＋ Add product</a> }
+</section>
+<form class="catalog-tools" id="catalogFilters" method="get">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input id="productSearch" name="search" type="search" placeholder="Search products or car models" value="@ViewBag.Search" /></label>
+    <select id="categoryFilter" name="categoryId" class="form-select" asp-items="ViewBag.Categories"><option value="">All categories</option></select>
+    <span id="resultCount" class="muted small"></span>
+</form>
+@if (User.IsInRole("Admin"))
+{
+    <form id="deleteTokenForm" class="d-none">@Html.AntiForgeryToken()</form>
+}
+<div class="product-grid" id="productGrid">
+@foreach (var product in Model)
+{
+    <article class="product-card" data-name="@product.Name.ToLowerInvariant()" data-compatible="@product.CompatibleCarModel.ToLowerInvariant()" data-category="@product.CategoryId" data-product-id="@product.Id">
+        <a asp-action="Details" asp-route-id="@product.Id" class="product-image"><img src="@product.ImageUrl" alt="@product.Name" loading="lazy" /></a>
+        <div class="product-card-body">
+            <span class="product-category">@product.Category.Name</span>
+            <h3><a asp-action="Details" asp-route-id="@product.Id">@product.Name</a></h3>
+            <p>@product.CompatibleCarModel</p>
+            <div class="product-card-footer"><strong class="product-price">@("LE " + product.Price.ToString("N2", System.Globalization.CultureInfo.InvariantCulture))</strong><a asp-action="Details" asp-route-id="@product.Id" class="text-link">Details →</a></div>
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="admin-actions"><a asp-action="Edit" asp-route-id="@product.Id">Edit</a><a asp-action="Delete" asp-route-id="@product.Id">Delete page</a><button type="button" class="link-button js-delete-product" data-url="@Url.Action("DeleteAjax", "Products", new { id = product.Id })">Quick delete</button></div>
+            }
+        </div>
+    </article>
+}
+</div>
+<p id="noResults" class="empty-state d-none">No products match those filters.</p>
+@section Scripts {
+    <script src="~/js/catalog.js" asp-append-version="true"></script>
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <script>
+            window.alert(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(successMessage)));
+        </script>
+    }
+}

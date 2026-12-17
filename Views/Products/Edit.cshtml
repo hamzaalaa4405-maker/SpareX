@@ -1,0 +1,26 @@
+@model Product
+@{
+    ViewData["Title"] = "Edit product";
+}
+<section class="form-page">
+    <a asp-action="Index" class="back-link">← Back to catalog</a>
+    <div class="form-card"><span class="eyebrow">INVENTORY</span><h1>Edit product</h1><p class="muted">Update the catalog information.</p>
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="js-product-form">
+            <input type="hidden" asp-for="Id" />
+            <partial name="_ProductForm" model="Model" />
+            <div class="image-upload-panel mt-3">
+                <label for="ImageFile" class="form-label">Replace product image (optional)</label>
+                <input id="ImageFile" name="ImageFile" class="form-control js-image-input" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                <small class="form-text">Choose a JPG, PNG, or WebP image from your computer (maximum 10 MB).</small>
+                <span class="text-danger d-block" data-valmsg-for="ImageFile"></span>
+                <img id="imagePreview" class="image-preview mt-2" src="@Model.ImageUrl" alt="Current product image" />
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-accent">Save changes</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+        </form>
+    </div>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/forms.js" asp-append-version="true"></script>
+    <script src="~/js/image-preview.js" asp-append-version="true"></script>
+}

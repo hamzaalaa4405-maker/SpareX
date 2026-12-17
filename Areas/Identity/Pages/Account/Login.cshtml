@@ -1,0 +1,48 @@
+@page
+@model SpareX.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<section class="auth-card">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>Sign in to SpareX</h1>
+    <p class="muted">Access your parts catalog and account.</p>
+    <form method="post" class="js-login-form">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <fieldset class="role-picker mb-3">
+            <legend class="form-label">Choose how to sign in</legend>
+            <label class="role-option" for="Input_LogInAsAdmin">
+                <input asp-for="Input.LogInAsAdmin" class="form-check-input js-login-role" />
+                <span><strong>Log in as admin</strong><small>Use the administrator account.</small></span>
+            </label>
+            <label class="role-option" for="Input_LogInAsUser">
+                <input asp-for="Input.LogInAsUser" class="form-check-input js-login-role" />
+                <span><strong>Log in as user</strong><small>Use your registered user account.</small></span>
+            </label>
+            <p id="rolePickerError" class="text-danger small mb-0" aria-live="polite"></p>
+        </fieldset>
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label"></label>
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label"></label>
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-4">
+            <input asp-for="Input.RememberMe" class="form-check-input" />
+            <label asp-for="Input.RememberMe" class="form-check-label"></label>
+        </div>
+        <button type="submit" class="btn btn-accent w-100">Sign in</button>
+    </form>
+    <p class="mt-3 mb-0">New here? <a asp-page="Register">Create an account</a></p>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}
